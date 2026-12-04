@@ -1,0 +1,389 @@
+{
+  "artifact_version": "1.0",
+  "api_name": "mock-members-api",
+  "base_url": "http://127.0.0.1:8010",
+  "generated_at": "2026-12-04T22:56:12.821213Z",
+  "capabilities": [
+    {
+      "id": "get_member",
+      "method": "GET",
+      "path": "/members/{member_id}",
+      "inputs": [
+        {
+          "name": "member_id",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "request_example": {
+        "member_id": "12345"
+      },
+      "response_schema": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "balance": {
+            "type": "number",
+            "title": "Balance"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "email",
+          "balance",
+          "status"
+        ],
+        "title": "Member"
+      },
+      "success_status": 200,
+      "error_responses": [
+        {
+          "status": 404,
+          "description": "Member not found",
+          "body_schema": {
+            "properties": {
+              "detail": {
+                "type": "string",
+                "title": "Detail"
+              }
+            },
+            "type": "object",
+            "required": [
+              "detail"
+            ],
+            "title": "Error"
+          }
+        },
+        {
+          "status": 422,
+          "description": "Validation Error",
+          "body_schema": {
+            "properties": {
+              "detail": {
+                "items": {
+                  "properties": {
+                    "loc": {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      },
+                      "type": "array",
+                      "title": "Location"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "title": "Message"
+                    },
+                    "type": {
+                      "type": "string",
+                      "title": "Error Type"
+                    },
+                    "input": {
+                      "title": "Input"
+                    },
+                    "ctx": {
+                      "type": "object",
+                      "title": "Context"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                  ],
+                  "title": "ValidationError"
+                },
+                "type": "array",
+                "title": "Detail"
+              }
+            },
+            "type": "object",
+            "title": "HTTPValidationError"
+          }
+        }
+      ],
+      "checks": [
+        "status_in_documented",
+        "required_fields",
+        "schema_valid"
+      ],
+      "status": "drift",
+      "evidence": {
+        "attempts": 3,
+        "last_error": "$: 'name' is a required property; $.balance: '1520.75' is not of type 'number'",
+        "verified_at": null
+      }
+    },
+    {
+      "id": "search_members",
+      "method": "GET",
+      "path": "/members",
+      "inputs": [
+        {
+          "name": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "request_example": {
+        "query": "Ada"
+      },
+      "response_schema": {
+        "type": "array",
+        "items": {
+          "properties": {
+            "id": {
+              "type": "string",
+              "title": "Id"
+            },
+            "name": {
+              "type": "string",
+              "title": "Name"
+            },
+            "email": {
+              "type": "string",
+              "title": "Email"
+            },
+            "balance": {
+              "type": "number",
+              "title": "Balance"
+            },
+            "status": {
+              "type": "string",
+              "title": "Status"
+            }
+          },
+          "type": "object",
+          "required": [
+            "id",
+            "name",
+            "email",
+            "balance",
+            "status"
+          ],
+          "title": "Member"
+        },
+        "title": "Response Search Members"
+      },
+      "success_status": 200,
+      "error_responses": [
+        {
+          "status": 422,
+          "description": "Validation Error",
+          "body_schema": {
+            "properties": {
+              "detail": {
+                "items": {
+                  "properties": {
+                    "loc": {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      },
+                      "type": "array",
+                      "title": "Location"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "title": "Message"
+                    },
+                    "type": {
+                      "type": "string",
+                      "title": "Error Type"
+                    },
+                    "input": {
+                      "title": "Input"
+                    },
+                    "ctx": {
+                      "type": "object",
+                      "title": "Context"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                  ],
+                  "title": "ValidationError"
+                },
+                "type": "array",
+                "title": "Detail"
+              }
+            },
+            "type": "object",
+            "title": "HTTPValidationError"
+          }
+        }
+      ],
+      "checks": [
+        "status_in_documented",
+        "required_fields",
+        "schema_valid"
+      ],
+      "status": "drift",
+      "evidence": {
+        "attempts": 3,
+        "last_error": "$[0]: 'name' is a required property; $[0].balance: '1520.75' is not of type 'number'",
+        "verified_at": null
+      }
+    },
+    {
+      "id": "get_account_balance",
+      "method": "GET",
+      "path": "/accounts/{account_id}/balance",
+      "inputs": [
+        {
+          "name": "account_id",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "request_example": {
+        "account_id": "ACC-001"
+      },
+      "response_schema": {
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "title": "Account Id"
+          },
+          "member_id": {
+            "type": "string",
+            "title": "Member Id"
+          },
+          "balance": {
+            "type": "number",
+            "title": "Balance"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          }
+        },
+        "type": "object",
+        "required": [
+          "account_id",
+          "member_id",
+          "balance",
+          "currency"
+        ],
+        "title": "AccountBalance"
+      },
+      "success_status": 200,
+      "error_responses": [
+        {
+          "status": 404,
+          "description": "Account not found",
+          "body_schema": {
+            "properties": {
+              "detail": {
+                "type": "string",
+                "title": "Detail"
+              }
+            },
+            "type": "object",
+            "required": [
+              "detail"
+            ],
+            "title": "Error"
+          }
+        },
+        {
+          "status": 422,
+          "description": "Validation Error",
+          "body_schema": {
+            "properties": {
+              "detail": {
+                "items": {
+                  "properties": {
+                    "loc": {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      },
+                      "type": "array",
+                      "title": "Location"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "title": "Message"
+                    },
+                    "type": {
+                      "type": "string",
+                      "title": "Error Type"
+                    },
+                    "input": {
+                      "title": "Input"
+                    },
+                    "ctx": {
+                      "type": "object",
+                      "title": "Context"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                  ],
+                  "title": "ValidationError"
+                },
+                "type": "array",
+                "title": "Detail"
+              }
+            },
+            "type": "object",
+            "title": "HTTPValidationError"
+          }
+        }
+      ],
+      "checks": [
+        "status_in_documented",
+        "required_fields",
+        "schema_valid"
+      ],
+      "status": "drift",
+      "evidence": {
+        "attempts": 3,
+        "last_error": "$.balance: '1520.75' is not of type 'number'",
+        "verified_at": null
+      }
+    }
+  ]
+}
